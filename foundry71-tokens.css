@@ -1,0 +1,606 @@
+/* 
+ * Foundry71 Design System
+ * Version: 1.0.0
+ * Date: January 2026
+ * 
+ * Usage: Import this file in your main CSS
+ * @import "./foundry71-tokens.css";
+ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (CSS VARIABLES)
+   ============================================ */
+
+/* --- 1. COLORS --- */
+
+:root {
+  /* Primary Colors - Dark Theme */
+  --color-soft-black: #1a1a1a;
+  --color-dark-charcoal: #262626;
+  --color-medium-gray: #404040;
+
+  /* Accent Colors - Teal */
+  --color-teal: #2dd4bf;
+  --color-teal-light: #5eead4;
+  --color-teal-dark: #0d9488;
+  --color-teal-muted: #115e59;
+
+  /* Text Colors */
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #737373;
+
+  /* Gradients */
+  --gradient-teal-fade: linear-gradient(to bottom, var(--color-teal), transparent);
+  --gradient-obsidian-fade: linear-gradient(to bottom, var(--color-soft-black), var(--color-dark-charcoal));
+  --gradient-teal-glow: radial-gradient(circle, var(--color-teal), var(--color-teal-light));
+
+  /* Functional Colors */
+  --color-bg-primary: var(--color-soft-black);
+  --color-bg-secondary: var(--color-dark-charcoal);
+  --color-border: var(--color-medium-gray);
+  --color-accent: var(--color-teal);
+  --color-accent-hover: var(--color-teal-light);
+  --color-accent-active: var(--color-teal-dark);
+}
+
+/* --- 2. TYPOGRAPHY --- */
+
+:root {
+  /* Font Families */
+  --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+
+  /* Font Sizes */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 36px;
+  --font-size-4xl: 48px;
+  --font-size-5xl: 64px;
+
+  /* Line Heights */
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+  --line-height-loose: 1.75;
+
+  /* Letter Spacing */
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.05em;
+
+  /* Font Feature Settings */
+  --font-feature-settings: "cv11" 1, "cv12" 1, "ss01" 0, "ss03" 0, "calt" 1, "liga" 1, "kern" 1;
+}
+
+/* --- 3. SPACING --- */
+
+:root {
+  /* Spacing Scale */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Container Widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+}
+
+/* --- 4. BORDERS --- */
+
+:root {
+  /* Border Radius */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Border Widths */
+  --border-none: 0px;
+  --border-1: 1px;
+  --border-2: 2px;
+}
+
+/* --- 5. SHADOWS --- */
+
+:root {
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* --- 6. TRANSITIONS --- */
+
+:root {
+  /* Durations */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+
+  /* Timing Functions */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Transition Properties */
+  --transition-colors: color, background-color, border-color, outline-color;
+  --transition-all: all;
+  --transition-transform: transform;
+}
+
+/* --- 7. Z-INDEX --- */
+
+:root {
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+}
+
+/* --- 8. BREAKPOINTS --- */
+
+:root {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Colors */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-accent { color: var(--color-teal); }
+
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-secondary { background-color: var(--color-bg-secondary); }
+.bg-accent { background-color: var(--color-teal); }
+
+.border { border: var(--border-1) solid var(--color-border); }
+.border-accent { border-color: var(--color-teal); }
+
+/* Typography */
+.font-primary { font-family: var(--font-primary); }
+.font-mono { font-family: var(--font-mono); }
+
+.font-regular { font-weight: var(--font-weight-regular); }
+.font-medium { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold { font-weight: var(--font-weight-bold); }
+.font-extra-bold { font-weight: var(--font-weight-extra-bold); }
+
+/* Spacing */
+.m-0 { margin: var(--space-0); }
+.m-1 { margin: var(--space-1); }
+.m-2 { margin: var(--space-2); }
+.m-4 { margin: var(--space-4); }
+.m-6 { margin: var(--space-6); }
+.m-8 { margin: var(--space-8); }
+.m-12 { margin: var(--space-12); }
+.m-16 { margin: var(--space-16); }
+
+.p-0 { padding: var(--space-0); }
+.p-1 { padding: var(--space-1); }
+.p-2 { padding: var(--space-2); }
+.p-4 { padding: var(--space-4); }
+.p-6 { padding: var(--space-6); }
+.p-8 { padding: var(--space-8); }
+.p-12 { padding: var(--space-12); }
+.p-16 { padding: var(--space-16); }
+
+/* Flexbox */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1 1 0%; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+/* Grid */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gap-x-4 { column-gap: var(--space-4); }
+.gap-y-6 { row-gap: var(--space-6); }
+
+/* Layout */
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline { display: inline; }
+.hidden { display: none; }
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+.max-w-md { max-width: var(--container-md); }
+.max-w-lg { max-width: var(--container-lg); }
+.max-w-xl { max-width: var(--container-xl); }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* Positioning */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+.inset-0 { inset: 0; }
+.top-0 { top: 0; }
+.right-0 { right: 0; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+
+/* Sizing */
+.h-1 { height: var(--space-1); }
+.h-2 { height: var(--space-2); }
+.h-4 { height: var(--space-4); }
+.h-8 { height: var(--space-8); }
+.h-12 { height: var(--space-12); }
+.h-16 { height: var(--space-16); }
+
+/* Borders */
+.border-none { border: none; }
+.border { border: var(--border-1) solid var(--color-border); }
+.border-b { border-bottom: var(--border-1) solid var(--color-border); }
+.border-t { border-top: var(--border-1) solid var(--color-border); }
+.rounded-none { border-radius: var(--radius-none); }
+
+/* Effects */
+.shadow-none { box-shadow: var(--shadow-none); }
+.cursor-pointer { cursor: pointer; }
+.select-none { user-select: none; }
+.pointer-events-none { pointer-events: none; }
+
+/* Transitions */
+.transition { transition: var(--transition-all) var(--duration-normal) var(--ease-in-out); }
+.transition-colors { transition: var(--transition-colors) var(--duration-fast) var(--ease-in-out); }
+.duration-fast { transition-duration: var(--duration-fast); }
+.duration-normal { transition-duration: var(--duration-normal); }
+.duration-slow { transition-duration: var(--duration-slow); }
+
+/* ============================================
+   COMPONENT CLASSES
+   ============================================ */
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--color-teal);
+  color: var(--color-soft-black);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-teal-light);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: var(--border-1) solid var(--color-medium-gray);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-dark-charcoal);
+  border-color: var(--color-teal);
+}
+
+.btn:focus {
+  outline: var(--border-2) solid var(--color-teal);
+  outline-offset: var(--space-1);
+}
+
+.btn-primary {
+  background-color: var(--color-teal);
+  color: var(--color-obsidian);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-teal-light);
+}
+
+.btn-primary:active {
+  background-color: var(--color-teal-dark);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: var(--border-1) solid var(--color-border-gray);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-deep-charcoal);
+  border-color: var(--color-teal);
+}
+
+.btn-sm {
+  height: 36px;
+  padding: var(--space-2) var(--space-4);
+  font-size: 13px;
+}
+
+.btn-lg {
+  height: 52px;
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--font-size-base);
+}
+
+/* Cards */
+.card {
+  background-color: var(--color-dark-charcoal);
+  border: var(--border-1) solid var(--color-medium-gray);
+}
+
+.card:hover {
+  border-color: var(--color-teal);
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  height: auto;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-dark-charcoal);
+  border: var(--border-1) solid var(--color-medium-gray);
+  border-radius: var(--radius-none);
+  transition: var(--transition-colors) var(--duration-fast) var(--ease-in-out);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 var(--space-1) rgba(45, 212, 191, 0.2);
+}
+
+/* Links */
+.link {
+  color: var(--color-teal);
+  text-decoration: none;
+  transition: var(--transition-colors) var(--duration-fast) var(--ease-in-out);
+}
+
+.link:hover {
+  color: var(--color-teal-light);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+/* ============================================
+   TYPOGRAPHY CLASSES
+   ============================================ */
+
+/* Display */
+.text-display-h1 {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-extra-bold);
+  line-height: 1.05;
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+}
+
+.text-display-h2 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extra-bold);
+  line-height: 1.1;
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+}
+
+/* Headings */
+.text-h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+}
+
+.text-h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+}
+
+.text-h3 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+}
+
+.text-h4 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+}
+
+.text-h5 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+/* Body */
+.text-lg {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.text-base {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.text-sm {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.text-xs {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-muted);
+}
+
+/* Code */
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+
+/* Mobile First - Add responsive classes as needed */
+@media (min-width: var(--breakpoint-md)) {
+  .md\:flex { display: flex; }
+  .md\:hidden { display: none; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:flex-row { flex-direction: row; }
+}
+
+@media (min-width: var(--breakpoint-lg)) {
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: var(--breakpoint-xl)) {
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+/* Screen Reader Only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus Visible */
+:focus-visible {
+  outline: var(--border-2) solid var(--color-teal);
+  outline-offset: var(--space-1);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border-gray: #404040;
+    --color-text-secondary: #d4d4d4;
+    --color-text-muted: #a3a3a3;
+  }
+}
+
+/* ============================================
+   DARK MODE ONLY
+   ============================================ */
+
+/* Foundry71 is dark mode only - no light mode support */
+@media (prefers-color-scheme: light) {
+  /* Ignore system preference, always use dark */
+}
+
+/* ============================================
+   END OF DESIGN TOKENS
+   ============================================ */
+
+/*
+ * FOUNDRY71 Design System v1.0.0
+ * Built with intention.
+ */
